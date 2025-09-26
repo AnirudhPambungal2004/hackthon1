@@ -9,15 +9,13 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
         body { font-family: 'Inter', sans-serif; background-color: #f0fdf4; }
         .ticket-card { 
-            /* Soft background and dashed border to resemble a ticket */
             background: linear-gradient(145deg, #ffffff, #f0f0f0);
             border: 1px dashed #d1d5db;
         }
         .qr-code {
-            /* Placeholder for QR Code visual representation */
             width: 128px;
             height: 128px;
-            background-color: #3b82f6; /* Blue */
+            background-color: #3b82f6;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -35,7 +33,6 @@
             <p class="text-gray-600 mt-2">Your dedicated entry slot has been secured.</p>
         </div>
 
-        <!-- E-TICKET CARD -->
         <div class="ticket-card p-6 sm:p-8 rounded-xl shadow-2xl">
             <div class="flex items-start justify-between border-b pb-4 mb-4">
                 <h2 class="text-2xl font-bold text-indigo-700">E-Darshan Pass</h2>
@@ -45,22 +42,18 @@
             </div>
             
             <div class="grid grid-cols-2 gap-y-5 gap-x-4">
-                <!-- Slot -->
                 <div>
                     <p class="text-sm font-medium text-gray-500">Entry Time Slot</p>
                     <p class="text-xl font-bold text-gray-800">{{ ticket.slot }}</p>
                 </div>
 
-                <!-- Name -->
                 <div>
                     <p class="text-sm font-medium text-gray-500">Pilgrim Name</p>
-                    <p class="text-xl font-bold text-gray-800">{{ ticket.name }}</p>
+                    <p class="text-xl font-bold text-gray-800">{{ ticket.user.username }}</p>
                 </div>
                 
-                <!-- Assigned Route - HIGHLY VISIBLE FOR CROWD CONTROL -->
                 <div class="col-span-2">
                     <p class="text-sm font-medium text-gray-500">Your Assigned Route (Crowd Control)</p>
-                    <!-- Highlighted route ensures the pilgrim knows exactly where to go -->
                     <p class="text-2xl font-extrabold text-blue-600 mt-1">{{ ticket.route }}</p>
                     <p class="text-sm text-gray-500 mt-1">Please proceed directly to this gate at your scheduled time.</p>
                 </div>
@@ -76,6 +69,13 @@
                     <p class="text-xs text-red-500 mt-2">**Valid only for {{ ticket.slot }}**</p>
                 </div>
             </div>
+
+            <!-- CANCEL BUTTON -->
+            <form action="{{ url_for('cancel_booking', ticket_id=ticket_id) }}" method="POST" class="mt-6 text-center">
+                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-200">
+                    Cancel Booking
+                </button>
+            </form>
         </div>
 
         <a href="{{ url_for('home') }}" class="mt-6 block text-center text-indigo-600 font-semibold hover:text-indigo-800 transition duration-150">
